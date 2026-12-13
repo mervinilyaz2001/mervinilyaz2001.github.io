@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" role="img" aria-label="Mervin Ilyaz logo">
+  <g transform="translate(12 0)" fill="#111216">
+    <path d="M0 100V0h18l17 52L52 0h18v100H54V40L41 80H29L16 40v60z"/>
+    <rect x="80" y="0" width="16" height="100"/>
+  </g>
+  <path d="M6 116C40 106 80 104 114 110" stroke="#D42A1C" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M24 127C56 120 86 119 104 122" stroke="#D42A1C" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
