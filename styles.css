@@ -488,6 +488,15 @@ ul,ol,dl,dd{ margin:0; padding:0; list-style:none; }
 }
 .about-photo.has-img{ background: none; }
 .about-photo img{ width:100%; height:100%; object-fit:cover; }
+/* the video card sits over the photo's bottom corner, like a print pinned on top */
+.about-media{ display:grid; width:100%; max-width: 440px; }
+.about-reel{
+  position:relative; z-index:1; justify-self:end;
+  margin:-64px 0 0; aspect-ratio: 4 / 3; width:62%; overflow:hidden;
+  background:#fff; border: var(--rule); box-shadow: 8px 8px 0 var(--ink);
+}
+@media (min-width: 900px){ .about-reel{ margin-right:-48px; width:64%; } }
+.about-reel video{ display:block; width:100%; height:100%; object-fit:cover; }
 .about-copy{ display:grid; gap: 18px; align-content:start; }
 .about-copy h2{ font-size: clamp(2.7rem, 5.6vw + .4rem, 5.8rem); }
 .about-copy > p:not(.kicker){ color: var(--ink-2); font-size: 1.08rem; max-width: 60ch; }

@@ -238,7 +238,7 @@ form.addEventListener("input", (e) => {
     if (!motion) return;
     const groups = [
       [".kicker, .section-intro, .sub-head, .picks li, .discovery-foot, .familiar-group, .familiar-cta, .cta-strip, .faq-cta, .about-ctas, .ad-wrap, .rewrite, .notes li, .core-item, .extras li, .job, .steps li, .promises li, .faq details, .skill-list li, .story div", "up"],
-      [".hooklab, .breakdown-shot, .about-photo", "scale"],
+      [".hooklab, .breakdown-shot, .about-photo, .about-reel", "scale"],
       [".contact-form", "right"]
     ];
     const targets = [];
@@ -419,5 +419,18 @@ form.addEventListener("input", (e) => {
         anim.oncancel = () => { d.style.overflow = ""; };
       });
     });
+  });
+
+  /* 14. the about video plays only while it's on screen.
+     With reduced motion it stays still, with controls to play it on purpose. */
+  feature("reel", () => {
+    const v = $(".about-reel video");
+    if (!v) return;
+    if (reduced || !hasIO) { v.controls = true; return; }
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.35 });
+    io.observe(v);
   });
 })();
