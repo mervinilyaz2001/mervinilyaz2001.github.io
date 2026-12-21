@@ -767,10 +767,10 @@
     $("[data-rmsg]", dlg).textContent = msg;
     var label = $("[data-rdone-label]", dlg), note = $("[data-rdone-note]", dlg);
     if (S.previewMode) {
-      label.textContent = "Concept preview: this is the message John would get";
+      label.textContent = "Here's the message John gets";
       note.textContent = channel === "wa"
-        ? "On the live site, WhatsApp opens with this message ready to send, and you add a photo of the boiler before sending."
-        : channel === "sms" ? "On the live site, your phone's messages app opens with this ready to send." : "On the live site, this is emailed to John.";
+        ? "Customers send this from their own WhatsApp, with a photo of the boiler added."
+        : channel === "sms" ? "Customers send this as a text from their own phone." : "This is emailed to John.";
       go(4); return;
     }
     if (channel === "wa") {

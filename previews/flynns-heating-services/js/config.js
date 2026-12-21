@@ -14,11 +14,12 @@ window.SITE = {
   owner: "John Flynn",
   firstName: "John",
 
-  /* Concept preview: shows the "not live yet" bar, and the fault report
-     shows the message it would send instead of opening WhatsApp or text.
-     Set both to false at launch. */
+  /* previewMode: the fault report shows the message John would get instead
+     of opening WhatsApp or text, so nothing reaches his phone while the site
+     is being shown around. Set it to false at launch.
+     conceptBanner: the "concept website" bar across the top. Off. */
   previewMode: true,
-  conceptBanner: true,
+  conceptBanner: false,
 
   /* ---- Contact ---------------------------------------------------------------
      The mobile is on his Google listing, Houzz and several directories.
