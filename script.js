@@ -80,25 +80,27 @@ if (year) year.textContent = new Date().getFullYear();
 
 /* ---------- header: border on scroll, mobile menu ---------- */
 const header = document.querySelector(".site-header");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+const onScroll = () => { if (header) header.classList.toggle("scrolled", window.scrollY > 8); };
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
 const toggle = document.getElementById("navToggle");
 const setNav = (open) => {
   document.body.classList.toggle("nav-open", open);
+  if (!toggle) return;
   toggle.setAttribute("aria-expanded", String(open));
   toggle.textContent = open ? "Close" : "Menu";
 };
-toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+if (toggle) toggle.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
 document.querySelectorAll(".main-nav a").forEach((a) => a.addEventListener("click", () => setNav(false)));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
 
-/* ---------- back to the top: clicking the name, and every reload ---------- */
+/* ---------- back to the top: clicking the name, and every reload.
+   On the service pages the name links home instead, so it's left alone there. ---------- */
 const prefersReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const clearHash = () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); };
 const brandLink = document.querySelector(".brand");
-if (brandLink) brandLink.addEventListener("click", (e) => {
+if (brandLink && brandLink.getAttribute("href") === "#top") brandLink.addEventListener("click", (e) => {
   e.preventDefault();
   setNav(false);
   window.scrollTo({ top: 0, behavior: prefersReduced ? "instant" : "smooth" });
@@ -138,9 +140,9 @@ if (dock && "IntersectionObserver" in window) {
 /* ---------- contact form ---------- */
 const form = document.getElementById("contactForm");
 const status = document.getElementById("formStatus");
-const setStatus = (msg, kind) => { status.textContent = msg; status.className = `form-status ${kind || ""}`; };
+const setStatus = (msg, kind) => { if (!status) return; status.textContent = msg; status.className = `form-status ${kind || ""}`; };
 
-form.addEventListener("submit", async (e) => {
+if (form) form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const required = [...form.querySelectorAll("[required]")];
   required.forEach((f) => f.classList.toggle("invalid", !f.value.trim()));
@@ -170,6 +172,7 @@ form.addEventListener("submit", async (e) => {
         subject: `New enquiry from your website: ${data.business}`,
         from_name: "Mervin Ilyaz Digital Marketing website",
         ...data,
+        page: location.pathname === "/" ? "Homepage" : location.pathname,   // which page they sent it from
         // if they left an email address, "Reply" in your inbox goes straight to them
         ...(/^\S+@\S+\.\S+$/.test((data.contact || "").trim()) ? { replyto: data.contact.trim() } : {})
       })
@@ -184,7 +187,7 @@ form.addEventListener("submit", async (e) => {
     btn.disabled = false;
   }
 });
-form.addEventListener("input", (e) => {
+if (form) form.addEventListener("input", (e) => {
   if (e.target.classList.contains("invalid") && e.target.value.trim()) e.target.classList.remove("invalid");
 });
 
@@ -237,8 +240,8 @@ form.addEventListener("input", (e) => {
   feature("reveal", () => {
     if (!motion) return;
     const groups = [
-      [".kicker, .section-intro, .sub-head, .picks li, .discovery-foot, .familiar-group, .familiar-cta, .cta-strip, .faq-cta, .about-ctas, .ad-wrap, .rewrite, .notes li, .core-item, .extras li, .job, .steps li, .promises li, .faq details, .skill-list li, .story div", "up"],
-      [".hooklab, .breakdown-shot, .about-photo, .about-reel", "scale"],
+      [".kicker, .section-intro, .sub-head, .picks li, .discovery-foot, .familiar-group, .familiar-cta, .cta-strip, .faq-cta, .about-ctas, .ad-wrap, .rewrite, .notes li, .core-item, .extras li, .job, .steps li, .promises li, .faq details, .skill-list li, .story div, .points li, .ticks li, .related li, .prose p", "up"],
+      [".hooklab, .breakdown-shot, .about-photo, .about-reel, .mail-mock, .discovery-inline", "scale"],
       [".contact-form", "right"]
     ];
     const targets = [];
