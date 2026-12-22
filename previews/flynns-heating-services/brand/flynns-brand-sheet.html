@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1600">
+<title>Flynn's Heating &amp; Plumbing · Logo</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: "Bricolage"; src: url("../assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Martian"; src: url("../assets/fonts/martian-mono.woff2") format("woff2"); font-weight: 100 800; }
+  :root { --night: #120D22; --badge: #1A1430; --paper: #F7F2EB; --paper-2: #EFE7DB; --ink: #16121F; --muted: #5B536A; --muted-d: #B8AFCB; --line: rgba(22,18,31,.12); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; background: var(--paper-2); color: var(--ink); font-family: "Manrope", sans-serif; font-size: 17px; line-height: 1.55; padding: 56px; display: grid; gap: 28px; }
+  .card { background: var(--paper); border-radius: 30px; padding: 56px; position: relative; overflow: hidden; }
+  .card.dark { background: var(--night); color: #fff; }
+  .eyebrow { font-family: "Martian"; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #B53A14; display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .eyebrow::before { content: ""; width: 28px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #6A1B8A, #EC5B2B, #FFAE3D); }
+  .dark .eyebrow { color: #FFB547; }
+  h1 { font-family: "Bricolage"; font-weight: 800; font-size: 76px; line-height: .95; letter-spacing: -.03em; }
+  h2 { font-family: "Bricolage"; font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -.028em; margin-bottom: 16px; }
+  h3 { font-family: "Bricolage"; font-weight: 700; font-size: 21px; letter-spacing: -.01em; margin-bottom: 6px; }
+  p { color: var(--muted); max-width: 40em; }
+  .dark p { color: var(--muted-d); }
+  .label { font-family: "Martian"; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .dark .label { color: var(--muted-d); }
+
+  /* cover */
+  .cover { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; min-height: 560px; }
+  .cover .logo-big { width: 100%; }
+  .cover-right { display: grid; gap: 22px; }
+  .cover-right h1 span { display: block; background: linear-gradient(90deg, #F47A2C, #C8285F 55%, #3D2BA6); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+
+  /* idea */
+  .idea { display: grid; grid-template-columns: 520px 1fr; gap: 70px; align-items: center; }
+  .anatomy { position: relative; width: 520px; height: 520px; border-radius: 26px; background: var(--badge); display: grid; place-items: center; }
+  .anatomy img { width: 380px; }
+  .tag { position: absolute; font-family: "Martian"; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .tag i { display: block; width: 46px; height: 1.5px; background: rgba(255,255,255,.5); }
+  .tag.t1 { right: 22px; top: 168px; } .tag.t2 { right: 22px; top: 326px; } .tag.t3 { left: 22px; top: 252px; flex-direction: row-reverse; }
+  .points { display: grid; gap: 26px; }
+  .points div { display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: start; }
+  .points b { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-family: "Martian"; font-size: 14px; color: #fff; background: linear-gradient(160deg, #FFB547, #E2453F 55%, #3D2BA6); }
+
+  /* versions */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tile { border-radius: 22px; padding: 44px; display: grid; place-items: center; min-height: 260px; position: relative; }
+  .tile .label { position: absolute; left: 22px; top: 18px; }
+  .t-paper { background: #fff; border: 1px solid var(--line); } .t-night { background: var(--night); } .t-amber { background: #FFB547; } .t-violet { background: #4B3BD0; }
+  .t-night .label, .t-violet .label { color: var(--muted-d); }
+  .tile img.h { width: 78%; } .tile img.s { height: 200px; } .tile img.m { height: 150px; }
+  .icons { display: flex; align-items: end; gap: 28px; }
+  .icons img { display: block; }
+
+  /* colour */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 10px; }
+  .sw { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .sw .chip { height: 130px; }
+  .sw div:last-child { padding: 14px 18px 18px; }
+  .sw b { display: block; font-family: "Bricolage"; font-size: 18px; }
+  .sw code { font-family: "Martian"; font-size: 12px; color: var(--muted); }
+  .scale { height: 56px; border-radius: 16px; margin-top: 22px; background: linear-gradient(90deg, #3D2BA6, #7A3CD6, #C8285F, #E2453F, #F47A2C, #FFB547, #FFF4C2); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; font-family: "Martian"; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .scale span:first-child { color: #fff; } .scale span:last-child { color: var(--ink); }
+
+  /* type */
+  .type { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; }
+  .type > div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+  .type .big { font-size: 92px; line-height: 1; margin: 14px 0 18px; }
+  .f-b { font-family: "Bricolage"; font-weight: 800; letter-spacing: -.03em; }
+  .f-m { font-family: "Martian"; font-weight: 600; font-size: 46px !important; letter-spacing: .12em; }
+  .f-r { font-family: "Manrope"; font-weight: 500; letter-spacing: -.01em; }
+
+  /* applications */
+  .van { background: linear-gradient(#EAE3D8, #DCD3C6); border-radius: 22px; padding: 30px 40px 10px; }
+  .van svg { width: 100%; display: block; }
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .bc { display: flex; gap: 22px; align-items: center; justify-content: center; background: #E4DCCF; border-radius: 22px; padding: 44px 20px; }
+  .bcard { width: 340px; height: 210px; border-radius: 14px; box-shadow: 0 18px 40px rgba(22,18,31,.25); position: relative; overflow: hidden; }
+  .bcard.front { background: var(--night); display: grid; place-items: center; }
+  .bcard.front img { height: 158px; }
+  .bcard.back { background: var(--paper); padding: 26px 26px; display: grid; align-content: start; gap: 2px; }
+  .bcard.back b { font-family: "Bricolage"; font-size: 22px; letter-spacing: -.02em; }
+  .bcard.back .role { font-family: "Martian"; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .bcard.back .ph { font-family: "Bricolage"; font-weight: 800; font-size: 26px; letter-spacing: -.02em; }
+  .bcard.back .ad { font-size: 12.5px; color: var(--muted); }
+  .bcard.back .mk { position: absolute; right: 20px; top: 22px; width: 34px; }
+  .bcard .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(90deg, #3D2BA6, #7A3CD6, #C8285F, #F47A2C, #FFB547); }
+  .fb { background: #E4DCCF; border-radius: 22px; padding: 34px; display: grid; gap: 0; }
+  .fb-cover { height: 210px; border-radius: 14px 14px 0 0; background: radial-gradient(420px 240px at 85% 80%, rgba(236,91,43,.45), transparent 70%), radial-gradient(500px 300px at 0% 0%, rgba(106,27,138,.5), transparent 70%), var(--night); display: flex; align-items: center; justify-content: flex-end; padding: 0 34px; }
+  .fb-cover div { text-align: right; color: #fff; font-family: "Bricolage"; font-weight: 800; font-size: 34px; line-height: .98; letter-spacing: -.03em; }
+  .fb-cover div span { display: block; color: #FFB547; }
+  .fb-cover small { display: block; font-family: "Martian"; font-weight: 500; font-size: 13px; letter-spacing: .06em; color: var(--muted-d); margin-top: 10px; }
+  .fb-bar { background: #fff; border-radius: 0 0 14px 14px; padding: 0 28px 20px; display: flex; align-items: end; gap: 18px; }
+  .fb-bar img { width: 120px; height: 120px; border-radius: 50%; border: 5px solid #fff; margin-top: -60px; display: block; }
+  .fb-bar b { font-family: "Manrope"; font-weight: 800; font-size: 22px; display: block; }
+  .fb-bar span { font-size: 13.5px; color: var(--muted); }
+  .web { margin-top: 24px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  .web-bar { background: #2A2340; height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .web-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .web-bar span { margin-left: 14px; font-family: "Martian"; font-size: 11px; color: var(--muted-d); background: rgba(255,255,255,.08); padding: 3px 12px; border-radius: 8px; }
+  .web-head { background: var(--night); height: 92px; display: flex; align-items: center; padding: 0 44px; gap: 36px; color: #E9E3F3; font-size: 15px; font-weight: 600; }
+  .web-logo { display: flex; align-items: center; gap: 2px; }
+  .web-logo img { height: 64px; margin: 0 -8px 0 -13px; }
+  .web-logo b { font-family: "Bricolage"; font-weight: 800; font-size: 28px; letter-spacing: -.025em; line-height: .86; color: #fff; display: grid; }
+  .web-logo small { font-family: "Martian"; font-size: 9.2px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: #B8AFCB; margin-top: 7px; }
+  .web-head nav { display: flex; gap: 28px; margin-left: auto; }
+  .web-head .cta { background: #FFB547; color: var(--ink); padding: 10px 18px; border-radius: 999px; font-weight: 700; }
+  .web-hero { background: linear-gradient(var(--night), #1B1233); padding: 40px 44px 46px; font-family: "Bricolage"; font-weight: 800; font-size: 64px; line-height: .9; letter-spacing: -.036em; color: #FFF7EA; }
+  .web-hero span { display: block; background: linear-gradient(90deg, #FFF4C2, #FFAE3D 40%, #EC5B2B 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* rules */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .space { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 40px; display: grid; place-items: center; }
+  .space .box { position: relative; padding: 46px; outline: 1.5px dashed rgba(181,58,20,.55); outline-offset: 0; }
+  .space .box img { width: 420px; display: block; }
+  .space .box::before { content: ""; position: absolute; inset: 46px; outline: 1px solid rgba(22,18,31,.12); }
+  .dont { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dont div { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px 16px; display: grid; gap: 12px; place-items: center; text-align: center; }
+  .dont img { width: 150px; height: 56px; object-fit: contain; }
+  .dont p { font-size: 13.5px; }
+  .x { font-family: "Martian"; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #B53A14; }
+  footer { display: flex; justify-content: space-between; font-family: "Martian"; font-size: 12px; color: var(--muted); padding: 4px 8px; }
+</style>
+</head>
+<body>
+
+<section class="card cover">
+  <img class="logo-big" src="svg/flynns-logo.svg" alt="Flynn's Heating &amp; Plumbing">
+  <div class="cover-right">
+    <p class="eyebrow">Logo · Flynn's Heating &amp; Plumbing</p>
+    <h1>Fire above the line.<span>Water below it.</span></h1>
+    <p>One mark for the two halves of John's work. The flame is the heating: oil, gas and solid fuel. The wave cuts through it, and below the wave is the plumbing. It's coloured on the thermal camera's scale from the website, hot at the top and cold at the bottom.</p>
+  </div>
+</section>
+
+<section class="card dark idea">
+  <div class="anatomy">
+    <img src="svg/flynns-mark-on-dark.svg" alt="">
+    <span class="tag t1"><i></i>Heating</span>
+    <span class="tag t3"><i></i>The line</span>
+    <span class="tag t2"><i></i>Plumbing</span>
+  </div>
+  <div>
+    <p class="eyebrow">The idea</p>
+    <h2>Heating and plumbing in one shape</h2>
+    <div class="points">
+      <div><b>01</b><span><h3>A flame you can read at any size</h3><p>From the side of the van down to a 16-pixel browser tab, it stays a flame. There's no fine detail to lose.</p></span></div>
+      <div><b>02</b><span><h3>The wave is a gap, not a line</h3><p>It's cut out of the flame, so whatever's behind shows through: the white of the van, a dark website header, a Facebook photo.</p></span></div>
+      <div><b>03</b><span><h3>Coloured like a thermal camera</h3><p>The website shows faults the way a thermal camera sees them. The logo uses the same scale: amber where it's hot, deep violet where it's cold.</p></span></div>
+      <div><b>04</b><span><h3>"Flynn's" does the talking</h3><p>Big, heavy and friendly, in the same typeface as the website's headlines, so the logo and the site feel like one thing.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Versions</p>
+  <h2>Every version you'll need</h2>
+  <p style="margin-bottom:28px">SVG for print and signwriters (it scales to any size), PNG for everything else. All of them are in the <code>brand</code> folder.</p>
+  <div class="grid2">
+    <div class="tile t-paper"><span class="label">Main logo · light backgrounds</span><img class="h" src="svg/flynns-logo.svg" alt=""></div>
+    <div class="tile t-night"><span class="label">Main logo · dark backgrounds</span><img class="h" src="svg/flynns-logo-white.svg" alt=""></div>
+  </div>
+  <div class="grid3" style="margin-top:24px">
+    <div class="tile t-paper"><span class="label">Stacked</span><img class="s" src="svg/flynns-logo-stacked.svg" alt=""></div>
+    <div class="tile t-night"><span class="label">Stacked · dark</span><img class="s" src="svg/flynns-logo-stacked-white.svg" alt=""></div>
+    <div class="tile t-paper"><span class="label">Icon · app, favicon, profile</span>
+      <div class="icons"><img src="svg/flynns-icon.svg" style="width:150px" alt=""><img src="svg/flynns-icon.svg" style="width:64px" alt=""><img src="svg/flynns-icon.svg" style="width:32px" alt=""><img src="svg/flynns-icon.svg" style="width:16px" alt=""></div></div>
+    <div class="tile t-amber"><span class="label">One colour · black</span><img class="h" src="svg/flynns-logo-black.svg" alt="" style="width:86%"></div>
+    <div class="tile t-violet"><span class="label">One colour · white</span><img class="h" src="svg/flynns-logo-mono-white.svg" alt="" style="width:86%"></div>
+    <div class="tile t-paper"><span class="label">Mark on its own</span><div class="icons"><img src="svg/flynns-mark.svg" style="width:150px" alt=""><img src="svg/flynns-mark-black.svg" style="width:96px" alt=""></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Colour</p>
+  <h2>The thermal scale</h2>
+  <p>Hot colours for the flame, cold colours for the water, and a deep night for backgrounds. They come from the website's thermal scale, so the logo and the site match.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#FFB547"></div><div><b>Amber</b><code>#FFB547</code></div></div>
+    <div class="sw"><div class="chip" style="background:#F47A2C"></div><div><b>Flame</b><code>#F47A2C</code></div></div>
+    <div class="sw"><div class="chip" style="background:#C8285F"></div><div><b>Ember</b><code>#C8285F</code></div></div>
+    <div class="sw"><div class="chip" style="background:#7A3CD6"></div><div><b>Water</b><code>#7A3CD6</code></div></div>
+    <div class="sw"><div class="chip" style="background:#3D2BA6"></div><div><b>Deep water</b><code>#3D2BA6</code></div></div>
+    <div class="sw"><div class="chip" style="background:#120D22"></div><div><b>Night</b><code>#120D22</code></div></div>
+    <div class="sw"><div class="chip" style="background:#16121F"></div><div><b>Ink</b><code>#16121F</code></div></div>
+    <div class="sw"><div class="chip" style="background:#F7F2EB"></div><div><b>Paper</b><code>#F7F2EB</code></div></div>
+  </div>
+  <div class="scale"><span>Cold</span><span>Hot</span></div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Type</p>
+  <h2>Three typefaces, all free to use</h2>
+  <div class="type">
+    <div><span class="label">The name · Bricolage Grotesque ExtraBold</span><div class="big f-b">Flynn's</div><p>Headlines and the logo. Free under the Open Font License.</p></div>
+    <div><span class="label">Labels · Martian Mono SemiBold</span><div class="big f-m">HEAT</div><p>The line under the name, and small labels.</p></div>
+    <div><span class="label">Text · Manrope</span><div class="big f-r">Aa</div><p>Everything else: the website, letters and quotes.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">In use</p>
+  <h2>On the van, a card, Facebook and the website</h2>
+  <p style="margin-bottom:26px">The van keeps its white body. The logo goes big on the side, the mobile number goes where it can be read from across the road, and a thermal stripe runs along the bottom.</p>
+  <div class="van">
+    <svg viewBox="0 0 1000 420" aria-hidden="true">
+      <defs>
+        <linearGradient id="v-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F3F1EE"/><stop offset="1" stop-color="#DEDAD4"/></linearGradient>
+        <linearGradient id="v-stripe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D2BA6"/><stop offset=".3" stop-color="#7A3CD6"/><stop offset=".55" stop-color="#C8285F"/><stop offset=".8" stop-color="#F47A2C"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
+        <linearGradient id="v-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1C222C"/></linearGradient>
+        <clipPath id="v-clip"><path d="M60 92 H676 Q700 92 714 104 L828 196 Q838 204 852 206 L888 212 Q906 215 907 232 V318 Q907 334 890 334 H60 Q40 334 40 314 V112 Q40 92 60 92 Z"/></clipPath>
+      </defs>
+      <ellipse cx="480" cy="398" rx="470" ry="12" fill="rgba(22,18,31,.18)"/>
+      <!-- roof rack -->
+      <g stroke="#3B3A40" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M70 64 H690"/><path d="M70 76 H690"/>
+        <path d="M110 64 V92 M250 64 V92 M400 64 V92 M550 64 V92 M670 64 V92" stroke-width="4"/>
+        <path d="M150 64 V76 M330 64 V76 M480 64 V76 M620 64 V76" stroke-width="3"/>
+      </g>
+      <!-- body -->
+      <path d="M60 92 H676 Q700 92 714 104 L828 196 Q838 204 852 206 L888 212 Q906 215 907 232 V318 Q907 334 890 334 H60 Q40 334 40 314 V112 Q40 92 60 92 Z" fill="url(#v-body)" stroke="#C9C3BA" stroke-width="2"/>
+      <g clip-path="url(#v-clip)">
+        <rect x="30" y="300" width="900" height="16" fill="url(#v-stripe)"/>
+        <rect x="30" y="316" width="900" height="30" fill="#2B2A30"/>
+      </g>
+      <!-- panel seams, door -->
+      <g stroke="#CFC9C0" stroke-width="2" fill="none">
+        <path d="M408 98 V300"/><path d="M660 98 V300"/><path d="M660 98 Q662 94 668 94"/>
+      </g>
+      <path d="M674 106 H704 L796 186 Q800 192 792 194 H674 Z" fill="url(#v-glass)"/>
+      <rect x="682" y="208" width="34" height="8" rx="4" fill="#B9B3AA"/>
+      <path d="M884 228 h20 v18 h-14 a6 6 0 0 1 -6 -6 z" fill="#E9E4DB" stroke="#C9C3BA"/>
+      <path d="M800 170 l26 -6 v24 l-22 0 z" fill="#2B2A30"/>
+      <!-- wheels -->
+      <g>
+        <circle cx="190" cy="336" r="62" fill="#DCD3C6"/><circle cx="760" cy="336" r="62" fill="#DCD3C6"/>
+        <circle cx="190" cy="336" r="52" fill="#1F1E23"/><circle cx="190" cy="336" r="27" fill="#C6C4CA"/><circle cx="190" cy="336" r="9" fill="#8A8890"/>
+        <circle cx="760" cy="336" r="52" fill="#1F1E23"/><circle cx="760" cy="336" r="27" fill="#C6C4CA"/><circle cx="760" cy="336" r="9" fill="#8A8890"/>
+      </g>
+      <!-- livery -->
+      <image href="svg/flynns-logo.svg" x="72" y="122" width="300" height="112"/>
+      <text x="80" y="270" font-family="Martian" font-weight="600" font-size="11.5" letter-spacing=".7" fill="#5B536A">OIL · GAS · SOLID FUEL · PLUMBING</text>
+      <text x="428" y="150" font-family="Martian" font-weight="600" font-size="11" letter-spacing="1.3" fill="#B53A14">CALL OR WHATSAPP JOHN</text>
+      <text x="426" y="196" font-family="Bricolage" font-weight="800" font-size="37" letter-spacing="-1" fill="#16121F">087 226 0291</text>
+      <text x="428" y="232" font-family="Manrope" font-weight="600" font-size="14.5" fill="#5B536A">Boiler repairs &amp; servicing</text>
+      <text x="428" y="252" font-family="Manrope" font-weight="600" font-size="14.5" fill="#5B536A">Power flushing</text>
+      <text x="428" y="272" font-family="Manrope" font-weight="600" font-size="14.5" fill="#5B536A">Ballydangan, Athlone</text>
+      <image href="svg/flynns-logo.svg" x="682" y="222" width="150" height="56"/>
+    </svg>
+  </div>
+  <div class="apps">
+    <div class="bc">
+      <div class="bcard front"><img src="svg/flynns-logo-stacked-white.svg" alt=""><span class="stripe"></span></div>
+      <div class="bcard back"><img class="mk" src="svg/flynns-mark.svg" alt=""><b>John Flynn</b><span class="role">Heating &amp; Plumbing</span><span class="ph">087 226 0291</span><span class="ad">Castlepark, Ballydangan, Athlone, Co. Roscommon</span><span class="ad">Oil · Gas · Solid fuel</span><span class="stripe"></span></div>
+    </div>
+    <div class="fb">
+      <div class="fb-cover"><div>Cold house?<span>Ring John.</span><small>087 226 0291 · Oil, gas &amp; solid fuel</small></div></div>
+      <div class="fb-bar"><img src="png/flynns-profile-picture.png" alt=""><div><b>Flynn's Heating &amp; Plumbing</b><span>Heating service · Ballydangan, Athlone</span></div></div>
+    </div>
+  </div>
+  <div class="web">
+    <div class="web-bar"><i></i><i></i><i></i><span>Flynn's Heating Services</span></div>
+    <div class="web-head"><span class="web-logo"><img src="svg/flynns-mark-on-dark.svg" alt=""><b>Flynn’s<small>Heating &amp; Plumbing</small></b></span><nav><span>What's wrong?</span><span>Services</span><span>Power flushing</span><span>Areas</span></nav><span class="cta">Report a fault</span></div>
+    <div class="web-hero">Cold house?<span>Ring John.</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Using it</p>
+  <h2>A little room, and no changes</h2>
+  <div class="rules">
+    <div>
+      <div class="space"><div class="box"><img src="svg/flynns-logo.svg" alt=""></div></div>
+      <p style="margin-top:18px">Leave clear space around the logo of at least half the flame's width. Smallest sizes: the logo 120 px wide on screen or 30 mm in print; below that, use the icon.</p>
+    </div>
+    <div class="dont">
+      <div><img src="svg/flynns-logo.svg" style="transform:scaleX(1.4)" alt=""><span class="x">Don't stretch it</span></div>
+      <div><img src="svg/flynns-logo.svg" style="filter:hue-rotate(120deg)" alt=""><span class="x">Don't recolour it</span></div>
+      <div><img src="svg/flynns-logo.svg" style="transform:rotate(-12deg)" alt=""><span class="x">Don't tilt it</span></div>
+      <div style="background:#FFB547"><img src="svg/flynns-logo.svg" alt=""><span class="x">Not on bright colours</span></div>
+      <div style="background:#120D22"><img src="svg/flynns-logo.svg" alt=""><span class="x">Not dark on dark</span></div>
+      <div><img src="svg/flynns-logo.svg" style="filter:drop-shadow(4px 6px 3px rgba(0,0,0,.5))" alt=""><span class="x">Don't add effects</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>Flynn's Heating &amp; Plumbing · Logo</span><span>Castlepark, Ballydangan, Athlone, Co. Roscommon</span></footer>
+</body>
+</html>

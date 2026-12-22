@@ -186,10 +186,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: #F5EFFA;
 }
 .header-inner { height: var(--header-h); display: flex; align-items: center; gap: 28px; }
-.logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
-.logo-mark svg { width: 40px; height: 40px; }
-.logo-word { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: -.02em; line-height: 1.05; display: grid; }
-.logo-word small { font-family: var(--f-mono); font-size: 9.5px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-light); margin-top: 4px; }
+.logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
+.logo-mark { display: block; flex: none; }
+.logo-mark svg { display: block; width: 31px; height: 42px; }
+.logo-word { font-family: var(--f-display); font-weight: 800; font-size: 26px; letter-spacing: -.025em; line-height: .86; display: grid; font-variation-settings: "opsz" 96; }
+.logo-word small { font-family: var(--f-mono); font-size: 8.6px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--muted-light); margin-top: 7px; padding-left: 1px; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a { padding: 8px 12px; border-radius: 999px; font-size: 14.5px; font-weight: 600; text-decoration: none; color: var(--soft-light); transition: color .2s, background-color .2s; }
 .nav a:hover, .nav a.is-current { color: #fff; background: rgba(255, 255, 255, .07); }
@@ -833,9 +834,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
-  .logo-word { font-size: 17px; }
-  .logo-word small { font-size: 8.5px; }
-  .logo-mark svg { width: 36px; height: 36px; }
+  .logo-word { font-size: 23px; }
+  .logo-word small { font-size: 7.8px; letter-spacing: .13em; }
+  .logo-mark svg { width: 28px; height: 38px; }
   .hero-title { font-size: clamp(3.3rem, 16vw, 4.6rem); }
   .hero-ctas .btn { width: 100%; }
   .kicker-sep { display: none; }
