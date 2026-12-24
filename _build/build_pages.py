@@ -196,6 +196,7 @@ LINKS = {
     "digital-marketing-for-small-businesses": "Digital marketing: where to start",
     "facebook-ads-not-working": "Facebook ads not working?",
     "website-not-getting-enquiries": "Website not getting enquiries?",
+    "about": "About Mervin Ilyaz",
 }
 BLURBS = {
     "facebook-instagram-ads": "Campaigns shown to people near you, written to get a message.",
@@ -209,6 +210,7 @@ BLURBS = {
     "digital-marketing-for-small-businesses": "Six steps for a small business, cheapest first.",
     "facebook-ads-not-working": "Eight reasons ads get likes but no customers.",
     "website-not-getting-enquiries": "Eight reasons visitors leave without calling.",
+    "about": "A digital marketer in Dublin, trained in direct-response copywriting.",
 }
 
 STD_STEPS = [
@@ -770,6 +772,70 @@ PAGES["website-not-getting-enquiries"] = dict(
 )
 
 
+# 10. About: who Mervin Ilyaz is, in plain facts Google can quote -------------
+ABOUT_FACTS = [
+    ("Name", "Mervin Ilyaz"),
+    ("Work", "Digital marketer, and founder of Mervin Ilyaz Digital Marketing"),
+    ("Based in", "Dublin, Ireland"),
+    ("Works with", "Tradespeople, local services and small businesses across Ireland and the UK"),
+    ("Services", "<a href=\"../facebook-instagram-ads/\">Facebook and Instagram ads</a>, <a href=\"../google-ads/\">Google Ads</a>, <a href=\"../websites/\">websites</a>, <a href=\"../email-marketing/\">email marketing</a> and <a href=\"../copywriting/\">copywriting</a>"),
+    ("Background", "Trained in direct-response copywriting"),
+    ("Website", "<a href=\"../\">mervinilyaz.com</a>"),
+    ("Contact", "WhatsApp <a href=\"https://wa.me/353851307006\">+353 85 130 7006</a> · <a href=\"mailto:mervinilyaz@outlook.com\">mervinilyaz@outlook.com</a>"),
+    ("Google profile", f"<a href=\"{GOOGLE_PROFILE}\" target=\"_blank\" rel=\"noopener\">Mervin Ilyaz Digital Marketing on Google Maps</a>"),
+]
+ABOUT_FACTS_HTML = "\n".join(f"          <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in ABOUT_FACTS)
+
+PAGES["about"] = dict(
+    kind="about",
+    title="About Mervin Ilyaz | Digital Marketer in Dublin, Ireland",
+    desc="Mervin Ilyaz is a digital marketer based in Dublin, Ireland, and the founder of Mervin Ilyaz Digital Marketing. He writes and runs ads, builds websites and writes copy for tradespeople and small businesses.",
+    crumb="About Mervin Ilyaz",
+    eyebrow="Digital marketer · Dublin, Ireland",
+    h1=["About", "*Mervin Ilyaz*."],
+    lead="Mervin Ilyaz is a digital marketer based in Dublin, Ireland, and the founder of Mervin Ilyaz Digital Marketing. He writes and runs Facebook, Instagram and Google ads, builds websites and writes every word in them, for tradespeople and small businesses across Ireland and the UK.",
+    need="need-check", cta_label="Get a free ad &amp; copy check",
+    wa="Hi Mervin, I'd like a free ad and copy check. My business is: ",
+    sections=[
+        section(f"""      <div class="about-grid about-facts">
+        <div class="about-media">
+          <figure class="about-photo has-img">
+            <img src="../images/mervin.webp" alt="Mervin Ilyaz, digital marketer in Dublin" width="800" height="1000">
+          </figure>
+        </div>
+        <div class="about-copy">
+          <p class="kicker">Quick facts</p>
+          <h2>Mervin Ilyaz, at a glance.</h2>
+          <dl class="facts">
+{ABOUT_FACTS_HTML}
+          </dl>
+        </div>
+      </div>"""),
+        prose("In my own words", "Hi, I'm Mervin.", [
+            "I'm a digital marketer based in Dublin. I trained in direct-response copywriting: writing words that have one job, which is getting the right person to take action. Everything else I do is built on that. An ad, an email, a website and a Google listing are just different places to put the right words in front of the right people.",
+            "I work with small businesses: tradespeople, local services and owners who are brilliant at what they do but don't have time to write their own ads. You deal with me directly, from the first message to the first enquiry and after it.",
+            "I'd rather show you than tell you, so every new client can start with a free check of their ads or website, or a free discovery project, and see the work before paying anything.",
+        ]),
+        ticks("What I work on", "Skills and tools.", "", [
+            "Direct-response copywriting", "Meta ads: Facebook and Instagram", "Google Ads", "Hook and offer testing",
+            "Landing pages", "Google Business Profile", "Local SEO", "Google Analytics",
+            "Email marketing", "WhatsApp follow-up", "Social content",
+        ], cls=""),
+        examples("My work", "Websites and ads I've written.",
+            "Every project is labelled for what it is: a live client, a site about to launch, or a concept made to show a business what's possible.",
+            ["settle", "jc", "dh", "roofit", "borders"], cls="section-grey"),
+    ],
+    faq=[
+        ("Who is Mervin Ilyaz?", "Mervin Ilyaz is a digital marketer based in Dublin, Ireland. He runs Mervin Ilyaz Digital Marketing, which writes and runs ads, builds websites and writes copy for tradespeople and small businesses."),
+        ("Where is Mervin Ilyaz based?", "Dublin, Ireland. He works with businesses across Ireland and the UK, mostly over WhatsApp, phone or video call."),
+        ("What does Mervin Ilyaz Digital Marketing do?", "Facebook and Instagram ads, Google Ads, websites, email marketing and copywriting, mainly for tradespeople and local businesses."),
+        ("Is Mervin Ilyaz Digital Marketing an agency?", "No, it's one person. You deal with Mervin directly, from the first message to the first enquiry and after it."),
+        ("How do I contact Mervin Ilyaz?", "On WhatsApp at +353 85 130 7006, by email at mervinilyaz@outlook.com, or with the form on this page."),
+    ],
+    related=["websites", "facebook-instagram-ads", "google-ads", "copywriting"],
+)
+
+
 # ---------- template ----------
 def faq_html(items):
     ds = "\n".join(f"""        <details>
@@ -847,6 +913,15 @@ def page_html(slug, p):
                 "datePublished": p["published"], "dateModified": p.get("modified", p["published"]),
                 "author": {"@type": "Person", "@id": SITE + "#mervin", "name": "Mervin Ilyaz", "url": SITE},
                 "publisher": business}
+    elif p.get("kind") == "about":
+        main = {"@type": "AboutPage", "@id": url + "#page", "url": url, "name": p["title"].replace("&amp;", "&"),
+                "description": p["desc"], "inLanguage": "en-IE",
+                "mainEntity": {"@type": "Person", "@id": SITE + "#mervin", "name": "Mervin Ilyaz", "givenName": "Mervin", "familyName": "Ilyaz",
+                               "jobTitle": "Digital Marketer", "image": SITE + "images/mervin.webp", "url": url,
+                               "description": p["desc"], "worksFor": business,
+                               "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
+                               "knowsAbout": ["Facebook advertising", "Instagram advertising", "Google Ads", "Email marketing", "Copywriting",
+                                              "Direct-response copywriting", "Web design", "Local SEO", "Google Business Profile"]}}
     else:
         main = None
     ld = {
@@ -917,7 +992,7 @@ def page_html(slug, p):
     <nav class="main-nav" id="mainNav" aria-label="Main">
       <a href="../#services">Services</a>
       <a href="../#work">Work</a>
-      <a href="../#about">About</a>
+      <a href="../about/">About</a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="btn btn-ink btn-sm" data-need="need-check">Free ad check</a>
     </nav>
@@ -964,7 +1039,7 @@ def page_html(slug, p):
       <nav aria-label="Footer">
         <a href="../">Home</a>
         <a href="../#work">Work</a>
-        <a href="../#about">About</a>
+        <a href="../about/">About</a>
         <a href="#contact">Contact</a>
         <a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">Google profile</a>
       </nav>

@@ -874,3 +874,14 @@ mark.todo{ font-weight: 500; }
 /* links inside guide paragraphs */
 .points p a, .prose p a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .points p a:hover, .prose p a:hover{ color: var(--pen); }
+
+/* about page: quick facts */
+.about-facts{ align-items:start; }
+.facts{ margin: 8px 0 0; border-top: var(--rule); }
+.facts div{ display:grid; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+@media (min-width: 560px){ .facts div{ grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); } }
+.facts dt{ font-family: var(--f-mono); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+.facts dd{ margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.facts a, .ticks li a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.facts a:hover{ color: var(--pen); }
+.about-more{ margin-top: -4px; }

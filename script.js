@@ -63,7 +63,7 @@ document.querySelectorAll("[data-email]").forEach((a) => {
 
 /* ---------- photo: set CONFIG.photo and it replaces the placeholder ---------- */
 const photoFig = document.querySelector(".about-photo");
-if (photoFig && CONFIG.photo) {
+if (photoFig && CONFIG.photo && !photoFig.querySelector("img")) {
   const img = new Image();
   img.onload = () => {
     img.alt = CONFIG.name;
