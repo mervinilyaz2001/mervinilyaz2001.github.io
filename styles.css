@@ -860,7 +860,7 @@ mark.todo{ font-weight: 500; }
 
 /* footer: service and trade links on every page */
 .footer-links{ display:grid; gap: 22px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--ink-hair); }
-@media (min-width: 760px){ .footer-links{ grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 72px; } }
+@media (min-width: 760px){ .footer-links{ grid-template-columns: repeat(3, minmax(0, max-content)); column-gap: 56px; } }
 .footer-links nav{ display:flex; flex-wrap:wrap; align-items:baseline; align-content:flex-start; gap: 12px 22px; }
 .footer-links .label{ width:100%; color: var(--on-ink); }
 
@@ -870,3 +870,7 @@ mark.todo{ font-weight: 500; }
 .core-more a:hover{ color: var(--pen-hi); }
 .trade-links{ display:flex; flex-wrap:wrap; align-items:baseline; gap: 10px 24px; margin-top: 28px; }
 .trade-links .label{ color: var(--ink-3); }
+
+/* links inside guide paragraphs */
+.points p a, .prose p a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.points p a:hover, .prose p a:hover{ color: var(--pen); }

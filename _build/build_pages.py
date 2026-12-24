@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mervinilyaz.com/"
 GOOGLE_PROFILE = "https://www.google.com/maps?cid=2707193907408527881"   # the Google Business Profile
-VERSION = "20261222"   # bump to make browsers fetch new styles.css / script.js
+VERSION = "20261224"   # bump to make browsers fetch new styles.css / script.js
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
 # ---------- pieces copied from the homepage ----------
@@ -193,6 +193,9 @@ LINKS = {
     "marketing-for-plumbers": "Marketing for plumbers &amp; heating engineers",
     "marketing-for-electricians": "Marketing for electricians",
     "marketing-for-roofers": "Marketing for roofers &amp; gutter firms",
+    "digital-marketing-for-small-businesses": "Digital marketing: where to start",
+    "facebook-ads-not-working": "Facebook ads not working?",
+    "website-not-getting-enquiries": "Website not getting enquiries?",
 }
 BLURBS = {
     "facebook-instagram-ads": "Campaigns shown to people near you, written to get a message.",
@@ -203,6 +206,9 @@ BLURBS = {
     "marketing-for-plumbers": "For emergencies, boiler services and bathroom jobs.",
     "marketing-for-electricians": "For EV chargers, rewires, solar and safety certs.",
     "marketing-for-roofers": "For leaks, flat roofs, storms and gutters.",
+    "digital-marketing-for-small-businesses": "Six steps for a small business, cheapest first.",
+    "facebook-ads-not-working": "Eight reasons ads get likes but no customers.",
+    "website-not-getting-enquiries": "Eight reasons visitors leave without calling.",
 }
 
 STD_STEPS = [
@@ -214,8 +220,8 @@ STD_STEPS = [
 
 # 1. Facebook & Instagram ads ------------------------------------------------
 PAGES["facebook-instagram-ads"] = dict(
-    title="Facebook &amp; Instagram Ads for Small Businesses in Ireland | Mervin Ilyaz",
-    desc="Facebook and Instagram ads for tradespeople and small businesses in Dublin and across Ireland. Written, targeted and tracked for calls and messages, not likes. Free ad check.",
+    title="Facebook &amp; Instagram Ads in Dublin &amp; Ireland for Small Businesses | Mervin Ilyaz",
+    desc="Facebook and Instagram ads management for tradespeople and small businesses in Dublin and across Ireland. Written, targeted and tracked for calls and messages, not likes. Free ad check.",
     crumb="Facebook &amp; Instagram ads",
     service="Facebook and Instagram advertising",
     eyebrow="Facebook &amp; Instagram ads · Dublin and across Ireland",
@@ -260,7 +266,7 @@ PAGES["facebook-instagram-ads"] = dict(
         ("How soon will I get enquiries?", "Ads can bring messages soon after they go live, but the first couple of weeks are about finding which hook and audience work best. I'll tell you honestly what I expect before we start, then show you what actually happened."),
         ("Can you fix the ads I'm already running?", "Yes. Send them over and I'll go through the hook, who they're shown to and where they send people. A few changes to the words and the audience often make more difference than a bigger budget."),
     ],
-    related=["google-ads", "websites", "marketing-for-plumbers", "marketing-for-electricians"],
+    related=["facebook-ads-not-working", "google-ads", "websites", "marketing-for-plumbers"],
 )
 
 # 2. Google Ads ----------------------------------------------------------------
@@ -310,18 +316,18 @@ PAGES["google-ads"] = dict(
         ("What about showing up on the map?", "The map results come from your Google Business Profile, which is separate from ads and free. I set that up too, because for local searches it's often where the first calls come from."),
         ("Can you take over the account I already have?", "Yes. I'll start by going through it with you: what you're paying for, which searches trigger your ads and what's actually coming in. Often the quickest win is switching off the spend that brings nothing."),
     ],
-    related=["facebook-instagram-ads", "websites", "marketing-for-roofers", "marketing-for-plumbers"],
+    related=["facebook-instagram-ads", "websites", "digital-marketing-for-small-businesses", "marketing-for-roofers"],
 )
 
 # 3. Websites ------------------------------------------------------------------
 PAGES["websites"] = dict(
-    title="Websites for Tradespeople &amp; Small Businesses in Ireland | Mervin Ilyaz",
-    desc="Fast, phone-first websites for tradespeople and small businesses in Dublin and across Ireland. Written to get calls, custom-coded with no monthly builder fees. See yours free first.",
+    title="Web Design in Dublin for Small Businesses &amp; Tradespeople | Mervin Ilyaz",
+    desc="Web design in Dublin and across Ireland: fast, phone-first websites for tradespeople and small businesses, written to get calls. Custom-coded, no monthly builder fees. See yours free first.",
     crumb="Websites",
     service="Website design",
-    eyebrow="Websites · Dublin and across Ireland",
+    eyebrow="Web design · Dublin and across Ireland",
     h1=["Websites that get", "the phone *ringing*."],
-    lead="Most people will see your website on a phone, in a hurry, while they compare you with two other businesses. It has to load fast, say what you do and where, show why you're the safe choice, and make it one tap to call or WhatsApp. I write the words first, then build the site around them.",
+    lead="Most people will see your website on a phone, in a hurry, while they compare you with two other businesses. It has to load fast, say what you do and where, show why you're the safe choice, and make it one tap to call or WhatsApp. I'm a web designer who writes the words first, then builds the site around them.",
     need="need-site", cta_label="See my website free first",
     wa="Hi Mervin, I'd like to see a free website for my business. My business is: ",
     sections=[
@@ -360,11 +366,12 @@ PAGES["websites"] = dict(
     faq=[
         ("How much does a website cost?", "It depends on how many pages you need and what goes on them, so there's no one price list. After the free check you get a fixed price in writing, and nothing starts until you're happy with it. You can also see a one-page version of your site for free first."),
         ("How long does it take?", "A one-page site can usually be ready to preview within days of getting your details. Bigger sites take longer. You get a date along with your fixed price."),
-        ("Can you fix my Wix or WordPress site instead?", "Sometimes, but rebuilding is often quicker and cheaper than patching. Two of the concepts in my work turned six and sixteen Wix pages into one clear page each."),
+        ("Can you redesign my Wix or WordPress site?", "Yes. Usually I rebuild it rather than patch it, because that's often quicker and cheaper. Two of the concepts in my work turned six and sixteen Wix pages into one clear page each."),
+        ("Do you only make websites for businesses in Dublin?", "No. I'm based in Dublin and work with businesses across Ireland and the UK. Everything can be done over WhatsApp, phone or a video call."),
         ("Will I be able to make changes?", "Most changes, like new photos, prices or a new service, are quick: send them on WhatsApp and I'll make them. You're never locked into a builder you have to pay for every month."),
         ("I don't have good photos. Is that a problem?", "Not at all. I use licensed stock photos or simple graphics until you have your own, and they're never labelled as your work. Real job photos go in as soon as you have them."),
     ],
-    related=["copywriting", "google-ads", "facebook-instagram-ads", "marketing-for-electricians"],
+    related=["website-not-getting-enquiries", "copywriting", "google-ads", "facebook-instagram-ads"],
 )
 
 # 4. Email marketing -----------------------------------------------------------
@@ -613,6 +620,156 @@ PAGES["marketing-for-roofers"] = dict(
 )
 
 
+# 9. Guides: the questions small business owners type into Google -------------
+def guide_cta(kicker, title, text, need, label):
+    return custom(f"""      <div class="discovery-inline">
+        <div>
+          <p class="kicker">{kicker}</p>
+          <p class="cta-title">{title}</p>
+          <p>{text}</p>
+        </div>
+        <div class="cta-actions">
+          <a href="#contact" class="btn btn-ink" data-need="{need}">{label} <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>""", cls="section-marker")
+
+
+PAGES["digital-marketing-for-small-businesses"] = dict(
+    kind="guide", published="2026-12-24",
+    title="Digital Marketing for Small Businesses in Ireland: Where to Start | Mervin Ilyaz",
+    desc="A plain-English guide to digital marketing for small businesses and tradespeople in Ireland: what to do first, what's free, and when ads are worth paying for.",
+    crumb="Digital marketing for small businesses",
+    headline="Digital marketing for small businesses: where to start",
+    eyebrow="Guide · Digital marketing for small businesses in Ireland",
+    h1=["Digital marketing for", "small businesses:", "where to *start*."],
+    lead="Digital marketing is every way a customer finds you online and decides to get in touch: Google, your website, your reviews, ads on Facebook, Instagram and Google, and the emails you send. You don't need all of it at once. Here's the order I'd do it in, starting with what's free.",
+    need="need-check", cta_label="Get a free marketing check",
+    wa="Hi Mervin, I'd like a free check of my marketing. My business is: ",
+    sections=[
+        points("In order", "Six steps, cheapest first.",
+            "Most small businesses start with ads because it feels like doing something. It works better the other way round: get found for free, make your website and reviews convincing, then pay to send more people to them.", [
+            ("Set up your Google Business Profile", "It's free, and it's what shows up on the map when someone searches for your trade near them, or for your business name. Fill in your services, the areas you cover, your hours and real photos, and keep the details exactly the same as on your website."),
+            ("Get a website that gets calls", "It doesn't need to be big. It needs to say what you do and where in the first line, answer the worries people have before they hire you, and make it one tap to call or WhatsApp on a phone. <a href=\"../websites/\">More about websites</a>."),
+            ("Ask every happy customer for a review", "Reviews help you show up on the map, and help people choose you once they find you. Send a short message with your review link on the day you finish the job, while they're still pleased."),
+            ("Run Google Ads for jobs people need now", "When someone searches “emergency electrician Dublin”, they want someone today. Search ads put you at the top of that page. Start small, and only pay for searches from people ready to hire. <a href=\"../google-ads/\">More about Google Ads</a>."),
+            ("Use Facebook and Instagram for planned work", "Nobody searches for a boiler service or a new bathroom until they're ready. Ads on Facebook and Instagram reach people near you before then, with a moment they recognise, like the first cold night. <a href=\"../facebook-instagram-ads/\">More about Facebook and Instagram ads</a>."),
+            ("Email the customers you already have", "Past customers are the easiest ones to win again. A yearly service reminder, or a follow-up on a quote that went quiet, takes minutes to send and costs almost nothing. <a href=\"../email-marketing/\">More about email marketing</a>."),
+        ]),
+        prose("Keep score", "Count enquiries, not likes.", [
+            "Likes, followers and website visits are easy to count, and they say very little about whether your marketing is working. What matters is how many people called, messaged or filled in a form, and what each of those enquiries cost.",
+            "Ask every new customer how they found you, and set up tracking on your website for calls, forms and WhatsApp taps. After a month or two you'll know what to keep paying for and what to switch off.",
+        ]),
+        ticks("Free checklist", "What you can do this week, without spending a cent.", "", [
+            "Claim your Google Business Profile and fill in every section",
+            "Use the same business name, phone number and area everywhere: your website, Google and Facebook",
+            "Put your phone number and a call button at the top of every page of your website",
+            "Change your website's first line so it says what you do and where",
+            "Ask your last five customers for a Google review",
+            "Reply to every review, good or bad, politely",
+            "Add photos of finished jobs to your Google profile",
+            "Write down how every new customer found you",
+        ], cls=""),
+        guide_cta("Free marketing check", "Not sure where you stand?", "Send me your business name. I'll look at your Google profile, your website and any ads you're running, and tell you the three things I'd fix first.", "need-check", "Get a free marketing check"),
+    ],
+    faq=[
+        ("What is digital marketing?", "It's marketing that happens online: showing up on Google, your website, your reviews, ads on social media and Google, and emails. For a small business, it mostly comes down to being easy to find and easy to choose when someone needs what you do."),
+        ("How much should a small business spend on digital marketing?", "Start with the free parts: your Google Business Profile, reviews and a clear website. When you add ads, begin with a small test budget, and only spend more once you can see enquiries coming in and what each one cost."),
+        ("Do I need to post on social media every day?", "No. People often check your Facebook or Instagram before they get in touch, so it helps to have recent photos of your work and your contact details there. That matters far more than posting every day."),
+        ("Agency or freelancer: which is better for a small business?", "Either can work. An agency usually has a team, several services and a bigger minimum spend. A freelancer is one person you deal with directly. I work on my own, so you deal with me from the first message to the report, and you can see the work for free before you pay."),
+        ("How long does it take to show up on Google?", "A new website or Google Business Profile usually takes a few weeks to start showing, and longer for busy searches. Ads can show as soon as they're approved. That's why many businesses run ads while their free listings build up."),
+        ("Can I do it myself?", "Yes, a lot of it. The checklist above is free and takes a few evenings. Where most people get stuck is the words: what to say in an ad or on a homepage so that a stranger gets in touch. That's the part I'm best at."),
+    ],
+    related=["websites", "google-ads", "facebook-instagram-ads", "email-marketing"],
+)
+
+PAGES["facebook-ads-not-working"] = dict(
+    kind="guide", published="2026-12-24",
+    title="Facebook Ads Not Working? Why You Get Likes but No Customers | Mervin Ilyaz",
+    desc="Getting likes, clicks or nothing at all from your Facebook and Instagram ads? Eight common reasons small business ads don't bring in customers, and how to fix each one.",
+    crumb="Facebook ads not working?",
+    headline="Facebook ads not working? Why you get likes but no customers",
+    eyebrow="Guide · Facebook &amp; Instagram ads",
+    h1=["Facebook ads getting", "likes but no *customers*?"],
+    lead="It's the thing I hear most from small businesses: the ad got likes, a few clicks, maybe a comment, and the phone stayed quiet. It's rarely the budget. It's usually one of these eight things, and most of them take minutes to fix.",
+    need="need-fix", cta_label="Get a free ad check",
+    wa="Hi Mervin, my Facebook ads aren't bringing in customers. Can you take a look? My business is: ",
+    sections=[
+        points("Check these first", "Eight reasons your ads aren't bringing in work.", "", [
+            ("You boosted a post", "Boosting is quick, but it gives you fewer choices over who sees the post and what they're asked to do. A campaign set up in Ads Manager lets you choose the goal, the area and the audience."),
+            ("The goal is set to the wrong thing", "Meta gives you what you ask for. Choose engagement and you get likes. Choose traffic and you get clicks, often from people who leave straight away. If you want enquiries, choose a goal built around messages, calls or leads."),
+            ("It's shown in the wrong area", "Check where your ad is actually being shown. If you cover Dublin and Kildare, there's no point paying to reach Cork. Set a distance around where you work, or list the towns and counties you cover."),
+            ("The first line could be anyone's", "“Quality work at competitive prices” doesn't stop anyone scrolling. Open with a moment your customer recognises, like “Roof leaking again?” or “Boiler making that noise again?”"),
+            ("It doesn't ask for anything", "Every ad needs one clear next step: send a WhatsApp, book a free survey, send a photo for a price. If people have to work out how to contact you, most won't bother."),
+            ("The click lands in the wrong place", "An ad about boiler servicing that sends people to your homepage makes them hunt. Send them to a page about that one service, with your number at the top, or let them message you straight from the ad."),
+            ("Messages wait too long for a reply", "Someone who messages three businesses usually books the first one that answers. If you can't reply during a job, set up an instant reply that says when you'll get back to them and asks what they need."),
+            ("Nobody's counting the enquiries", "Reach, likes and clicks are what Facebook shows you first, and they say little about money. Count messages, calls and form enquiries, and work out what each one cost. That tells you which ad to keep."),
+        ]),
+        rewrites("Before and after", "The same ads, rewritten.", "Small changes to the words often do more than a bigger budget.", [
+            ("Plumber · first line", "We offer a wide range of plumbing and heating services at competitive prices.", "Could be any plumber, anywhere.", "The first cold night is the worst time to find out your boiler isn't working."),
+            ("Roofer · first line", "Professional roofing services. Call today for a quote.", "Nothing a customer would recognise.", "Roof leaking again? Book a free roof survey."),
+            ("Electrician · next step", "Contact us for more information.", "Asks for nothing in particular.", "Getting an electric car? Send a photo of your fuse board for a price on a home charger."),
+        ]),
+        prose("When it isn't the ad", "Check what happens after the click.", [
+            "Sometimes the ad is fine and the problem comes after the click: a slow website, no reviews, or a phone that goes to voicemail. If people click but don't get in touch, look at where the ad sends them. <a href=\"../website-not-getting-enquiries/\">Why websites don't get enquiries</a>.",
+            "Some jobs also suit Google better than Facebook. When people need you today, for a burst pipe or a leaking roof, they search, so <a href=\"../google-ads/\">Google Ads</a> usually work better for those.",
+        ], cls=""),
+        guide_cta("Free ad check", "Send me your ad. I'll mark it up for free.", "Send a screenshot of the ad, or just your business name. I'll send back the three changes I'd make first, marked up in red pen.", "need-fix", "Get a free ad check"),
+    ],
+    faq=[
+        ("Why do my Facebook ads get likes but no messages?", "Usually because the post was boosted or the campaign was set up for engagement, so Facebook found people who like posts. Choose a goal built around messages or leads, and give people one clear thing to do."),
+        ("How long should I give an ad before changing it?", "Long enough for a fair number of people to see it, often a week or two depending on your budget. Changing an ad every day makes it hard to tell what's working. It's better to test two or three versions side by side."),
+        ("Is my budget too small?", "Sometimes, but more money behind the wrong ad just gets you more of the wrong result. Fix the goal, the area and the first line first, then decide whether to spend more."),
+        ("Should I stop Facebook ads and try Google instead?", "It depends on the job. Google suits urgent work that people search for. Facebook and Instagram suit planned work, like a boiler service before winter or a new bathroom. Many trades do best with both."),
+        ("Can you look at my ads for free?", "Yes. Send me a screenshot of the ad, or your business name, and I'll send back the three changes I'd make first."),
+    ],
+    related=["facebook-instagram-ads", "google-ads", "copywriting", "website-not-getting-enquiries"],
+)
+
+PAGES["website-not-getting-enquiries"] = dict(
+    kind="guide", published="2026-12-24",
+    title="Website Not Getting Enquiries? Why Visitors Don't Call | Mervin Ilyaz",
+    desc="People visit your website but don't call, message or fill in the form? Eight common reasons small business websites don't get enquiries, and how to fix each one.",
+    crumb="Website not getting enquiries?",
+    headline="Website not getting enquiries? Why visitors don't call",
+    eyebrow="Guide · Websites",
+    h1=["Website getting visits", "but no *calls*?"],
+    lead="If people find your website but don't get in touch, something is putting them off or slowing them down. Usually it's one of these eight things, and you can check every one of them on your own phone in five minutes.",
+    need="need-site", cta_label="Get a free website check",
+    wa="Hi Mervin, my website isn't getting enquiries. Can you take a look? My website is: ",
+    sections=[
+        points("Check on your phone", "Eight reasons visitors leave without calling.",
+            "Open your website on your phone, on mobile data rather than Wi-Fi, and go through these as if you were a customer.", [
+            ("It's slow to load", "Most people will see your site on a phone, often on a weak signal. If the first screen takes more than a few seconds, many will go back and try the next business. Oversized photos and website-builder extras are the usual cause."),
+            ("The first line doesn't say what you do or where", "“Welcome to our website” tells a stranger nothing. “Boiler repairs and servicing in Bunclody” tells them they're in the right place at a glance."),
+            ("The phone number is hard to find", "Your number, a call button and a WhatsApp button should be at the top of every page, and stay in reach on a phone as people scroll."),
+            ("It doesn't answer their worries", "Are you insured? Registered? Do you cover my area? Will the price change? If the answers aren't there, people ring someone whose site does say so."),
+            ("There's no proof", "Reviews, photos of real jobs and the places you've worked show that you're real and that you do good work. Stock photos on their own don't."),
+            ("Every service is crammed onto one page", "Someone looking for a rewire doesn't want to read about alarms and lighting first. A clear page for each main service is easier to read, and easier for Google to show for the right search."),
+            ("The form is too long", "Ask for a name, a way to reply and what they need. Every extra box loses people, especially on a phone."),
+            ("It looks out of date", "Old prices, a phone number that no longer works, or a copyright date from years ago make people wonder whether you're still trading."),
+        ]),
+        rewrites("Before and after", "The first line, rewritten.", "The first line is the one almost everyone reads. It should tell a stranger they've found the right business.", [
+            ("Heating engineer", "Welcome to our website.", "Tells a stranger nothing.", "Boiler repairs and servicing in Bunclody."),
+            ("Electrician", "Your trusted partner for all your electrical needs.", "Could be anyone, anywhere.", "Electrics done safely. Signed off properly."),
+            ("Roofer", "Quality roofing solutions.", "Nothing a customer would search for.", "A flat roof that stays dry for 30 years. Not one you patch every winter."),
+        ]),
+        prose("When it isn't the website", "Check how people find you, too.", [
+            "If hardly anyone visits at all, the problem is getting found, not the website. That's where your Google Business Profile, your reviews, a page for each service and, if you need calls quickly, <a href=\"../google-ads/\">Google Ads</a> come in. <a href=\"../digital-marketing-for-small-businesses/\">Where to start with digital marketing</a>.",
+            "And if people do call but don't book, look at how quickly you answer and how you quote. A good website can't fix a missed call.",
+        ], cls=""),
+        guide_cta("Free website check", "See a better version of your website, free.", "Send me your website. I'll tell you the three changes I'd make first, and if you'd like, I'll build a one-page version for free so you can see the difference before you pay anything.", "need-site", "Get a free website check"),
+    ],
+    faq=[
+        ("Why does my website get visitors but no enquiries?", "Usually because it's slow on a phone, doesn't say clearly what you do and where, or makes people hunt for your number. Check those three first."),
+        ("How do I know how many people visit my website?", "Google Search Console is free and shows how often your site appears on Google and how many people click through. An analytics tool shows what visitors do once they arrive. I set both up on every website I build."),
+        ("Should I fix my website or rebuild it?", "If the words and layout are the problem, rewriting the first screen and the contact buttons can make a big difference quickly. If it's slow, hard to change or on a builder you pay for every month, a rebuild is often quicker and cheaper than patching."),
+        ("Is Wix or WordPress bad for a small business?", "No, both can work well. The problems usually come from how the site was set up: too many pages, heavy photos and vague words. Two of the concepts in my work turned six and sixteen Wix pages into one clear page each."),
+        ("Can you look at my website for free?", "Yes. Send me the link and I'll send back the three changes I'd make first. I can also build a one-page version for free, so you can see the difference before you pay anything."),
+    ],
+    related=["websites", "copywriting", "google-ads", "digital-marketing-for-small-businesses"],
+)
+
+
 # ---------- template ----------
 def faq_html(items):
     ds = "\n".join(f"""        <details>
@@ -674,16 +831,28 @@ def contact_html(need):
 def footer_html(prefix):
     svc = "".join(f'<a href="{prefix}{s}/">{LINKS[s].replace(" &amp; ", " &amp; ")}</a>' for s in ["facebook-instagram-ads", "google-ads", "websites", "email-marketing", "copywriting"])
     trades = "".join(f'<a href="{prefix}{s}/">{t}</a>' for s, t in [("marketing-for-plumbers", "Plumbers &amp; heating"), ("marketing-for-electricians", "Electricians"), ("marketing-for-roofers", "Roofers &amp; gutters")])
-    return svc, trades
+    guides = "".join(f'<a href="{prefix}{s}/">{t}</a>' for s, t in [("digital-marketing-for-small-businesses", "Digital marketing: where to start"), ("facebook-ads-not-working", "Facebook ads not working?"), ("website-not-getting-enquiries", "Website not getting enquiries?")])
+    return svc, trades, guides
 
 
 def page_html(slug, p):
     url = f"{SITE}{slug}/"
     h1 = " ".join(f'<span class="h1-line">{pen(line)}</span>' for line in p["h1"])
+    business = {"@type": "ProfessionalService", "@id": SITE + "#business", "name": "Mervin Ilyaz Digital Marketing", "url": SITE,
+                "telephone": "+353851307006", "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
+                "hasMap": GOOGLE_PROFILE, "sameAs": [GOOGLE_PROFILE]}
+    if p.get("kind") == "guide":
+        main = {"@type": "Article", "@id": url + "#article", "headline": p["headline"], "description": p["desc"].replace("&amp;", "&"),
+                "url": url, "mainEntityOfPage": url, "inLanguage": "en-IE", "image": SITE + "images/og-image.png",
+                "datePublished": p["published"], "dateModified": p.get("modified", p["published"]),
+                "author": {"@type": "Person", "@id": SITE + "#mervin", "name": "Mervin Ilyaz", "url": SITE},
+                "publisher": business}
+    else:
+        main = None
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Service", "@id": url + "#service", "name": p["service"], "serviceType": p["service"],
+            main or {"@type": "Service", "@id": url + "#service", "name": p["service"], "serviceType": p["service"],
              "url": url, "description": p["desc"].replace("&amp;", "&"),
              "provider": {"@type": "ProfessionalService", "@id": SITE + "#business", "name": "Mervin Ilyaz Digital Marketing", "url": SITE,
                           "telephone": "+353851307006", "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
@@ -695,7 +864,7 @@ def page_html(slug, p):
         ],
     }
     sections = "\n\n".join(p["sections"])
-    svc, trades = footer_html("../")
+    svc, trades, guides = footer_html("../")
     return f"""<!DOCTYPE html>
 <html lang="en-IE">
 <head>
@@ -706,7 +875,7 @@ def page_html(slug, p):
 <meta name="description" content="{p["desc"]}">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if p.get('kind') == 'guide' else 'website'}">
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="Mervin Ilyaz Digital Marketing">
 <meta property="og:locale" content="en_IE">
@@ -788,6 +957,7 @@ def page_html(slug, p):
     <div class="footer-links">
       <nav aria-label="Services"><p class="label">Services</p>{svc}</nav>
       <nav aria-label="Who I work with"><p class="label">Who I work with</p>{trades}</nav>
+      <nav aria-label="Free guides"><p class="label">Free guides</p>{guides}</nav>
     </div>
     <div class="footer-inner">
       <p>© <span id="year">2026</span> <span data-config="brand">Mervin Ilyaz Digital Marketing</span> · Ads, email, websites and copy for small businesses, <span data-config="town">Dublin</span></p>
@@ -821,7 +991,7 @@ def build():
         words = len(re.sub(r"<[^>]+>", " ", "\n".join(p["sections"]) + p["lead"] + " ".join(a for _, a in p["faq"])).split())
         print(f"{slug:30s} {words:5d} words")
     # sitemap
-    today = "2026-12-22"
+    today = "2026-12-24"
     urls = [(SITE, today)] + [(f"{SITE}{s}/", today) for s in PAGES]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in urls) + "</urlset>\n"
