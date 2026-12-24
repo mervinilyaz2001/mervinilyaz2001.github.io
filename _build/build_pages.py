@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://mervinilyaz.com/"
+GOOGLE_PROFILE = "https://www.google.com/maps?cid=2707193907408527881"   # the Google Business Profile
 VERSION = "20261222"   # bump to make browsers fetch new styles.css / script.js
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
@@ -685,7 +686,8 @@ def page_html(slug, p):
             {"@type": "Service", "@id": url + "#service", "name": p["service"], "serviceType": p["service"],
              "url": url, "description": p["desc"].replace("&amp;", "&"),
              "provider": {"@type": "ProfessionalService", "@id": SITE + "#business", "name": "Mervin Ilyaz Digital Marketing", "url": SITE,
-                          "telephone": "+353851307006", "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"}},
+                          "telephone": "+353851307006", "address": {"@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE"},
+                          "hasMap": GOOGLE_PROFILE, "sameAs": [GOOGLE_PROFILE]},
              "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "Country", "name": "United Kingdom"}]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
@@ -794,6 +796,7 @@ def page_html(slug, p):
         <a href="../#work">Work</a>
         <a href="../#about">About</a>
         <a href="#contact">Contact</a>
+        <a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">Google profile</a>
       </nav>
     </div>
   </div>
